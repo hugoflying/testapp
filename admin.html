@@ -828,7 +828,7 @@ const EV_BASE = [
   ['push','Push','dep'],['soutes','Portes de soute','dep'],['echelles','Retrait échelles','dep'],['reouverture','Réouverture porte','dep'],
   ['comptage','Comptage bagages','dep'],['chargement','Chargement bagages','dep'],['degivrage','Dégivrage','dep'],
   ['tapis','Tapis bagages','arr'],['dechargement','Déchargement bagages','arr'],['repositionnement','Repositionnement avion','arr'],
-  ['cleaning','Cleaning cabine','both'],['vidange','Vidange toilettes','both'],['eau','Eau potable','both']];
+  ['cleaning','Cleaning cabine','both'],['vidange','Vidange toilettes','both'],['eau','Eau potable','both'],['intpaf','Intervention PAF','both']];
 const SIDE = { arr:'Arrivée', dep:'Départ', both:'Arrivée ou départ' };
 const EV_COLORS = ['#0d9488','#15803d','#2563eb','#7c3aed','#db2777','#D7263D','#d97706','#64748b'];
 function evHide(k, hide){ const h = C.evHide || []; C.evHide = hide ? [...new Set([...h, k])] : h.filter(x => x !== k); save(); render(); }
@@ -1051,7 +1051,8 @@ const DT_EV = { crew:[['ArrPNT','Arrivée PNT'],['ArrPNC','Arrivée PNC']], 'rec
   tapis:[['MiseEnPlaceTapis','Mise en place tapis']], dechargement:[['DebutDechargementBagages','Début déchargement'],['FinDechargementBagages','Fin déchargement']],
   repositionnement:[['DebutRepositionnement','Début repositionnement'],['FinRepositionnement','Fin repositionnement']],
   cleaning:[['DebutCleaningCabine','Début cleaning'],['FinCleaningCabine','Fin cleaning']], vidange:[['DebutVidangeToilettes','Début vidange'],['FinVidangeToilettes','Fin vidange']],
-  eau:[['DebutEauPotable','Début eau potable'],['FinEauPotable','Fin eau potable']] };
+  eau:[['DebutEauPotable','Début eau potable'],['FinEauPotable','Fin eau potable']],
+  intpaf:[['DebutInterventionPAF','Début intervention PAF'],['FinInterventionPAF','Fin intervention PAF']] };
 // Événements proposés : ceux de l'app + ceux ajoutés dans « Événements » (mêmes noms de champs que l'app)
 function dEvAll(){
   const out = EV_BASE.filter(e => DT_EV[e[0]]).map(([k, t]) => ({ k, t, f: DT_EV[k] }));
